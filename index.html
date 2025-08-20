@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chatbot-interface</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-stone-100 flex flex-col items-center justify-center px-4">
+
+  <div class="w-full max-w-2xl flex flex-col">
+    <h1 class="text-4xl font-light text-gray-800 text-center mb-8">
+      Hi, Harshini
+    </h1>
+
+    <div id="chatBox" class="flex flex-col space-y-3 mb-6"></div>
+
+    <div class="relative">
+      <input 
+        id="chatInput"
+        type="text" 
+        placeholder="How can I help you today?" 
+        class="w-full px-6 py-4 pr-16 text-gray-600 bg-white rounded-2xl border border-gray-200 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-200 focus:border-transparent placeholder-gray-400"
+      />
+      <button 
+        id="sendBtn"
+        class="absolute right-3 top-1/2 transform -translate-y-1/2 bg-blue-300 hover:bg-blue-400 px-3 py-2 rounded-lg transition-colors text-white text-lg font-bold">
+        ⌯⌲
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const input = document.getElementById("chatInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const chatBox = document.getElementById("chatBox");
+
+    function sendMessage() {
+      const message = input.value.trim();
+      if (message) {
+        const wrapper = document.createElement("div");
+        wrapper.className = "flex items-start space-x-2 self-end";
+
+        const icon = document.createElement("div");
+        icon.className = "w-8 h-8 flex items-center justify-center rounded-full bg-blue-400 text-white font-bold";
+        icon.textContent = "📌"; 
+
+        const bubble = document.createElement("div");
+        bubble.className = "bg-blue-500 text-white px-4 py-2 rounded-xl max-w-xs shadow";
+        bubble.textContent = message;
+
+        wrapper.appendChild(icon);
+        wrapper.appendChild(bubble);
+        chatBox.appendChild(wrapper);
+
+        input.value = "";
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }
+    }
+
+    sendBtn.addEventListener("click", sendMessage);
+    input.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") {
+        sendMessage();
+      }
+    });
+  </script>
+</body>
+</html>
